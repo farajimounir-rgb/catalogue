@@ -1,0 +1,60 @@
+name: scrape
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect products
+        run: |
+          cat > s.py <<'PY'
+          import re, os, time, urllib.request
+          B = "https://myjardin.pages.dev"
+          def get(path):
+              for i in range(3):
+                  try:
+                      req = urllib.request.Request(B + path, headers={"User-Agent": "Mozilla/5.0"})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          return r.read(), r.headers.get("Content-Type", "")
+                  except Exception as e:
+                      err = e
+                      time.sleep(2)
+              raise err
+          os.makedirs("data/pages", exist_ok=True)
+          os.makedirs("data/images", exist_ok=True)
+          shop = get("/boutique/")[0].decode("utf-8")
+          open("data/boutique.html", "w").write(shop)
+          slugs = sorted(set(re.findall(r'/produit/([^"/?#<> ]+)', shop)))
+          images, errors = set(), []
+          pat = r'/img/products/[^"\'\s?)<>,]+?\.(?:webp|jpe?g|png)'
+          images.update(re.findall(pat, shop))
+          for s in slugs:
+              try:
+                  html = get("/produit/" + s + "/")[0].decode("utf-8")
+                  open("data/pages/" + s + ".html", "w").write(html)
+                  images.update(re.findall(pat, html))
+              except Exception as e:
+                  errors.append(s + " : " + str(e))
+          full = {re.sub(r'-sm(\.\w+)$', r'\1', p) for p in images}
+          for p in sorted(images | full):
+              try:
+                  body, kind = get(p)
+                  if kind.startswith("image/"):
+                      open("data/images/" + p.split("/")[-1], "wb").write(body)
+              except Exception as e:
+                  errors.append(p + " : " + str(e))
+          report = "products: %d\npages: %d\nimages: %d\nerrors: %d\n" % (
+              len(slugs), len(os.listdir("data/pages")), len(os.listdir("data/images")), len(errors))
+          open("data/report.txt", "w").write(report + "\n".join(errors))
+          print(report)
+          PY
+          python3 s.py
+      - name: Save results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data
+          git commit -m "catalogue data"
+          git push
