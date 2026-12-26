@@ -65,3 +65,7 @@ No catalogue base price was changed from these public listings alone. The visibl
 - [Maya Fleur — fruit-tree catalogue](https://www.mayafleur.com/product-category/plantes/arbres-fruitiers/)
 - [Green Nursery — live Moroccan catalogue](https://greennursery.ma/boutique)
 - [Coop Marketplace — Al Aoula cooperative, Mnasra](https://www.coopmarketplace.ma/An/cooperative/al-aoula/1053)
+
+
+## Additional pricing follow-up — Jacaranda
+The current PÉPINIÈRE starting base price is 260 DH (280 DH selling price). Public Moroccan listings found during review include 100 DH at Green Nursery (headline price with multiple size options) and 130–170 DH at Pépinière Maroc for 3–4 m trees with specified trunk formats. These are not like-for-like sizes, so the catalogue price remains flagged for supplier confirmation rather than being changed without a comparable quotation.
