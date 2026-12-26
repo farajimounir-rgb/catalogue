@@ -47,3 +47,21 @@ These are public retail catalogue prices, not supplier quotations. Product sizes
 3. Reconfirm exact variety, height, trunk circumference, pot size and delivery before changing a base price.
 4. Prioritise Jacaranda and Callistemon for a supplier quote because their displayed public prices differ materially from the current base prices.
 5. For the 30-tree wheel, use the stored selling price once only and label the total as indicative until availability and formats are confirmed.
+
+
+## Additional Moroccan market checks — 26 December 2026
+
+Freshly rechecked public listings:
+- Pépinière Maroc's 2026 guide lists young plants from 29 DH for clémentinier, 36 DH for small oranger, 43 DH for 1 m apricot/prunier, 60 DH for citronnier and néflier, 70 DH for avocatier, and 80 DH for figuier, grenadier, amandier, pêcher and pommier. Larger heights/trunk formats cost materially more.
+- Maya Fleur lists entry-level prices including caroubier 45 DH, citronnier 60 DH, cognassier 65 DH, figuier 70 DH, grenadier 30 DH, olivier 55 DH, oranger 60 DH, pêcher 70 DH, poirier 68 DH, pommier 60 DH and prunier 70 DH.
+- Green Nursery lists bougainvillier colours 20 DH, Bougainvillea jennah 8 DH, Jacaranda bleu 100 DH, Callistemon citrinus 220 DH, Callistemon viminalis 150 DH, citronnier beldi 140 DH and lime 95 DH. Product pages indicate multiple size options and stock confirmation, so headline prices must not be compared with a different size.
+- Coop Marketplace lists the local Al Aoula nursery cooperative in Douar El Anabsa, Mnasra, with starting prices such as lemon 17 DH, orange 17 DH, mandarin 17 DH, carob 18 DH, guava 30 DH, loquat 70 DH and avocado 45 DH. This is a promising nearby sourcing lead, not a confirmed quote or stock commitment.
+
+### Updated price-review decision
+No catalogue base price was changed from these public listings alone. The visible catalogue variants represent specific sizes and sometimes cultivars; the public references often show a different format or a starting price. Before changing a base price, obtain a dated supplier quote for the same cultivar, height, pot/trunk format, quantity and delivery point. Keep the existing stored +20 DH sale-price rule unchanged, once only.
+
+### New sources
+- [Pépinière Maroc — 2026 price guide](https://pepiniere-maroc.com/blog/prix-arbres-fruitiers-maroc/)
+- [Maya Fleur — fruit-tree catalogue](https://www.mayafleur.com/product-category/plantes/arbres-fruitiers/)
+- [Green Nursery — live Moroccan catalogue](https://greennursery.ma/boutique)
+- [Coop Marketplace — Al Aoula cooperative, Mnasra](https://www.coopmarketplace.ma/An/cooperative/al-aoula/1053)
