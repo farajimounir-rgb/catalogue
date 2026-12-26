@@ -1,0 +1,27 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Composez votre verger — MyJardin</title>
+<style>
+:root{--g:#16281e;--i:#f8f4ea;--c:#fff;--t:#1d2b22;--o:#8a6d2f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 Georgia,serif;background:var(--i);color:var(--t);padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+header{background:var(--g);color:#f4efe2;padding:calc(22px + env(safe-area-inset-top)) 16px 22px;text-align:center}h1{font-size:24px;margin:0 0 6px;font-weight:400}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;max-width:1100px;margin:auto}.f input{grid-column:1/-1}
+input,select,textarea,button{font:inherit;font-size:16px;padding:10px;border:1px solid #cbbd98;border-radius:10px;background:var(--c);color:var(--t);width:100%}
+button{background:var(--g);color:#fff;border:0}button:disabled{opacity:.4}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:0 12px;max-width:1100px;margin:auto}
+.card{background:var(--c);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;border:1px solid #e3dac3}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.ar{direction:rtl;color:#2f5a40}.p{font-size:18px;font-weight:700;margin-top:auto}
+.q{display:flex;align-items:center;gap:6px}.q button{width:42px;flex:none}.q b{flex:1;text-align:center}
+#bar{position:fixed;bottom:0;left:0;right:0;background:var(--g);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+#bar button{width:auto;background:#d8c48f;color:var(--g);flex:none}#msg{flex:1;font-size:13px}progress{width:100%;accent-color:#d8c48f}
+dialog{width:min(680px,100%);max-height:92dvh;border:0;border-radius:16px;background:var(--i);color:var(--t);padding:14px}
+.row{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #d9cfb4}.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+dialog>input,dialog>textarea{margin:4px 0}.tot{display:flex;justify-content:space-between}small{color:var(--o)}
+</style></head><body>
+<header><h1>COMPOSEZ VOTRE PROPRE VERGER</h1>Choisissez librement vos 30 arbres fruitiers parmi notre sélection et profitez d’un tarif spécial.</header>
+<div class="f"><input id="s" type="search" placeholder="Rechercher / ابحث"><select id="cat"><option value="">Toutes catégories</option><option>Fruitiers</option><option>Agrumes</option><option>Oliviers</option></select><select id="max"><option value="">Tous les prix</option><option value="60">≤ 60 MAD</option><option value="120">≤ 120 MAD</option><option value="250">≤ 250 MAD</option></select></div>
+<div id="grid"></div>
+<div id="bar"><div id="msg"></div><button id="open">Ma sélection</button></div>
+<dialog id="dlg"><button id="close">← Continuer mes choix</button><h2>Ma collection de 30 arbres</h2><div id="list"></div><div id="sum"></div>
+<input id="nom" placeholder="Nom" autocomplete="name"><input id="tel" type="tel" placeholder="Téléphone" autocomplete="tel"><input id="ville" placeholder="Ville / lieu de livraison"><textarea id="note" placeholder="Remarques"></textarea>
+<p><small>Votre sélection sera vérifiée par notre équipe. La commande sera confirmée après validation de la disponibilité et du devis final.</small></p>
+<button id="send">Commander via WhatsApp</button><p><button id="reset">Nouvelle sélection</button></p></dialog>
+<script src="catalogue.js"></script><script src="logic.js"></script><script src="app.js"></script></body></html>
