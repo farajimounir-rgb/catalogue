@@ -1,56 +1,55 @@
 const C=CFG,P=PRODUCTS,$=id=>document.getElementById(id);
 C.marge=20;C.taille=999999;C.remise=0;
-const cats=window.CATEGORY_NAMES||{};
-let S={},V={};
-try{const old=JSON.parse(localStorage.verger||'{}');for(const k in old)if(Logic.lines({[k]:1},P,C).length)Logic.set(S,k,old[k],C)}catch(e){}
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=x=>x===null||x===undefined?'Prix sur demande':Number(x).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' MAD';
-const photo=(p,cls='photo')=>p.img?'<img class="'+cls+'" loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.fr)+'">':'<div class="placeholder">Photo bientôt disponible</div>';
-const count=()=>Object.values(S).reduce((a,b)=>a+b,0);
-$('cat').innerHTML='<option value="">Toutes les catégories</option>'+Object.entries(cats).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+const cats={fruitiers:"Arbres fruitiers",agrumes:"Agrumes",fleurs:"Fleurs & plantes fleuries",jardin:"Jardin & haies"};
+const subs={fruitiers:"Les grands classiques pour composer votre verger.",agrumes:"Les agrumes appréciés pour le jardin et la terrasse.",fleurs:"Des fleurs colorées pour balcons, patios et jardins.",jardin:"Des plantes utiles pour structurer et embellir vos espaces.",packs:"Des compositions de départ que vous pouvez modifier librement."};
+const packs=[
+{id:"verger",name:"Pack Verger familial",desc:"Une base équilibrée pour démarrer un petit verger.",items:["pommier-malus-domestica","pecher-prunus-persica","prunier-prunus-domestica","figuier-ficus-carica","grenadier-punica-granatum"]},
+{id:"agrumes",name:"Pack Agrumes maison",desc:"Une petite collection d’agrumes pour la maison ou le jardin.",items:["citronnier-beldi","oranger-citrus-sinensis","clementinier-citrus-clementina","mandarinier-pixie"]},
+{id:"fleuri",name:"Pack Jardin fleuri",desc:"Une sélection de fleurs et de couleurs pour vos pots et massifs.",items:["geranium-zonal","geranium-lierre","rosier","bougainvillier-vanne","lantana"]},
+{id:"jardin",name:"Pack Jardin facile",desc:"Une base de plantes pour donner du volume et du parfum au jardin.",items:["hibiscus","jasmin-sambac-jasmin-darabie","duranta","romarin-rosmarinus","lavande"]}
+];
+const arabic={};
+const state={tab:"fruitiers",cart:{}};
+try{const old=JSON.parse(localStorage.pepiniereCart||"{}");for(const[k,v]of Object.entries(old))if(P.some(p=>p.id===k))state.cart[k]=v}catch(e){}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const photo=p=>p.img?'<img class="photo" loading="lazy" src="'+p.img+'" alt="'+esc(p.fr)+'">':'<div class="placeholder">Photo illustrative</div>';
+const count=()=>Object.values(state.cart).reduce((a,b)=>a+b,0);
+function add(id,n=1){const p=P.find(x=>x.id===id);if(!p)return;state.cart[id]=Math.max(0,(state.cart[id]||0)+n);if(!state.cart[id])delete state.cart[id];save();render();updateCart()}
+function save(){try{localStorage.pepiniereCart=JSON.stringify(state.cart)}catch(e){}}
 function render(){
- const q=$('s').value.trim().toLocaleLowerCase(),cat=$('cat').value,sort=$('sort').value;
- let items=P.filter(p=>p.on&&(!cat||p.cat===cat)&&(!q||[p.fr,p.ar,p.id,cats[p.cat]].join(' ').toLocaleLowerCase().includes(q)));
- if(sort==='az')items.sort((a,b)=>a.fr.localeCompare(b.fr,'fr'));
- if(sort==='low')items.sort((a,b)=>Math.min(...a.v.map(v=>Logic.price(v[1],C)??Infinity))-Math.min(...b.v.map(v=>Logic.price(v[1],C)??Infinity)));
- if(sort==='high')items.sort((a,b)=>Math.max(...b.v.map(v=>Logic.price(v[1],C)??-Infinity))-Math.max(...a.v.map(v=>Logic.price(v[1],C)??-Infinity)));
- $('count').textContent=items.length+' produits';
- $('grid').innerHTML=items.map(p=>{
-  const i=Math.min(V[p.id]||0,p.v.length-1),v=p.v[i]||['',null],k=p.id+'|'+i,n=S[k]||0;
-  const variant=p.v.length>1?'<select class="variant" data-id="'+esc(p.id)+'">'+p.v.map((z,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+esc(z[0]||'Format disponible')+'</option>').join('')+'</select>':'<div class="dispo">'+esc(v[0]||'Format disponible')+'</div>';
-  return '<article class="card">'+photo(p)+'<div class="card-body"><div class="cat-label">'+esc(cats[p.cat]||p.cat||'Plantes')+'</div><h3 class="product-name">'+esc(p.fr)+'</h3>'+(p.ar?'<div class="ar">'+esc(p.ar)+'</div>':'')+variant+'<div class="dispo">'+esc(p.dispo||'Disponibilité à confirmer')+'</div><div class="price">'+money(Logic.price(v[1],C))+(p.from?'<small> · à partir de</small>':'')+'</div><button class="add '+(n?'added':'')+'" data-add="'+esc(k)+'" type="button">'+(n?'Dans le panier · '+n+'  +':'Ajouter au panier +')+'</button></div></article>';
- }).join('')||'<div class="empty">Aucun produit trouvé. Essayez un autre nom ou une autre catégorie.</div>';
- updateCart();
- try{localStorage.verger=JSON.stringify(S)}catch(e){}
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));
+ const isPacks=state.tab==="packs";$("grid").style.display=isPacks?"none":"grid";$("packs").style.display=isPacks?"grid":"none";
+ $("heading").textContent=isPacks?"Packs personnalisables":cats[state.tab];$("subheading").textContent=subs[state.tab];
+ if(isPacks){$("counter").textContent=packs.length+" compositions";$("packs").innerHTML=packs.map(pk=>'<article class="pack"><div class="kind">COMPOSITION DE DÉPART</div><h3>'+esc(pk.name)+'</h3><p>'+esc(pk.desc)+'</p><ul>'+pk.items.map(id=>{const p=P.find(x=>x.id===id);return p?'<li>'+esc(p.fr)+' — '+esc(p.ar)+'</li>':''}).join('')+'</ul><button data-pack="'+pk.id+'">Ajouter le pack · modifier ensuite</button></article>').join("");return}
+ const q=$("search").value.trim().toLocaleLowerCase();
+ const items=P.filter(p=>p.cat===state.tab&&(!q||[p.fr,p.ar,p.id].join(" ").toLocaleLowerCase().includes(q)));
+ $("counter").textContent=items.length+" références";
+ $("grid").innerHTML=items.map(p=>'<article class="card">'+photo(p)+(p.featured?'<span class="tag">Très demandé</span>':'')+'<div class="body"><div class="kind">'+esc(cats[p.cat])+'</div><h3 class="name">'+esc(p.fr)+'</h3><div class="arabic">'+esc(p.ar)+'</div><div class="price">Prix sur demande · WhatsApp</div><div class="avail">Disponibilité à confirmer</div><button class="add '+(state.cart[p.id]?"added":"")+'" data-add="'+p.id+'">'+(state.cart[p.id]?"Ajouté · "+state.cart[p.id]+"  +":"Ajouter à ma sélection +")+'</button></div></article>').join("")||'<div class="empty">Aucun produit trouvé dans cette catégorie.</div>';
 }
 function updateCart(){
- const lines=Logic.lines(S,P,C),t=Logic.totals(lines,C),n=count();
- $('barTotal').textContent=money(t.total);
- $('barCount').textContent=n? n+' article(s) dans votre panier':'Votre panier est vide';
- $('open').textContent=n?'Voir mon panier ('+n+')':'Voir mon panier';
- $('list').innerHTML=lines.map(x=>'<div class="cart-line">'+photo(x.p,'') .replace('class=""','')+'<div><h3>'+esc(x.p.fr)+'</h3>'+(x.p.ar?'<small>'+esc(x.p.ar)+'</small><br>':'')+'<small>'+esc(cats[x.p.cat]||x.p.cat)+' · '+esc(x.size)+'</small><div class="qty"><button data-qty="'+esc(x.k)+'" data-d="-1" type="button">−</button><b>'+x.q+'</b><button data-qty="'+esc(x.k)+'" data-d="1" type="button">+</button><button class="remove" data-remove="'+esc(x.k)+'" type="button">Retirer</button></div></div><div class="line-total">'+money(x.t)+'</div></div>').join('')||'<div class="empty">Votre panier est vide. Ajoutez les plantes qui vous intéressent.</div>';
- $('sum').innerHTML='<div class="totalbox"><div class="totalrow"><span>Nombre d’articles</span><b>'+n+'</b></div><div class="totalrow"><span>Total estimé</span><strong>'+money(t.total)+'</strong></div>'+(t.quote?'<p class="hint">Certains produits sont sur demande et seront chiffrés par notre équipe.</p>':'')+'<p class="hint">Livraison non incluse. Le total définitif sera confirmé sur WhatsApp.</p></div>';
- $('send').disabled=!n;
+ const entries=Object.entries(state.cart).filter(([id,q])=>q>0).map(([id,q])=>({p:P.find(p=>p.id===id),q})).filter(x=>x.p);
+ $("total").textContent=entries.length?"Prix à confirmer":"Panier vide";
+ $("count").textContent=count()?count()+" plante(s) sélectionnée(s)":"Ajoutez vos plantes préférées";
+ $("open").textContent=count()?"Mon panier ("+count()+")":"Mon panier";
+ $("lines").innerHTML=entries.map(({p,q})=>'<div class="line"><div><h3>'+esc(p.fr)+'</h3><small>'+esc(p.ar)+'</small><div class="qty"><button data-qty="'+p.id+'" data-d="-1">−</button><b>'+q+'</b><button data-qty="'+p.id+'" data-d="1">+</button><button class="remove" data-remove="'+p.id+'">Retirer</button></div></div><strong>Sur devis</strong></div>').join("")||'<div class="empty">Votre sélection est vide.</div>';
+ $("estimate").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px"><span>Nombre de plantes</span><b>'+count()+'</b></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px"><span>Total</span><strong>À confirmer sur WhatsApp</strong></div>';
+ $("send").disabled=!count();
 }
-function buildMessage(){
- const lines=Logic.lines(S,P,C),t=Logic.totals(lines,C);
- const out=['*NOUVELLE DEMANDE — PÉPINIÈRE*',''];
- lines.forEach((x,i)=>out.push((i+1)+'. '+x.p.fr+(x.p.ar?' / '+x.p.ar:'')+' | '+(x.size||'Format à confirmer')+' | '+x.q+' × '+money(x.u)+' = '+money(x.t)));
- out.push('','Nombre total : '+count(),'Total estimé : '+money(t.total),'Livraison : à confirmer','','Nom : '+$('nom').value.trim(),'Téléphone : '+$('tel').value.trim(),'Ville : '+$('ville').value.trim(),'Remarque : '+$('note').value.trim(),'','Merci de confirmer la disponibilité et le montant final.');
- return out.join('\n');
-}
-document.addEventListener('click',e=>{
- const add=e.target.closest('[data-add]');if(add){const k=add.dataset.add;Logic.set(S,k,(S[k]||0)+1,C);render();return}
- const qty=e.target.closest('[data-qty]');if(qty){const k=qty.dataset.qty;Logic.set(S,k,(S[k]||0)+Number(qty.dataset.d),C);render();updateCart();return}
- const remove=e.target.closest('[data-remove]');if(remove){delete S[remove.dataset.remove];render();return}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-tab]");if(t){state.tab=t.dataset.tab;render();return}
+ const a=e.target.closest("[data-add]");if(a){add(a.dataset.add);return}
+ const q=e.target.closest("[data-qty]");if(q){add(q.dataset.qty,Number(q.dataset.d));return}
+ const rm=e.target.closest("[data-remove]");if(rm){delete state.cart[rm.dataset.remove];save();render();updateCart();return}
+ const pk=e.target.closest("[data-pack]");if(pk){const pack=packs.find(x=>x.id===pk.dataset.pack);pack?.items.forEach(id=>add(id,1));state.tab="fruitiers";render();return}
 });
-document.addEventListener('change',e=>{if(e.target.dataset.id){V[e.target.dataset.id]=Number(e.target.value);render()}});
-$('s').addEventListener('input',render);$('cat').addEventListener('change',render);$('sort').addEventListener('change',render);
-$('open').onclick=()=>$('dlg').showModal();$('close').onclick=()=>$('dlg').close();
-$('send').onclick=()=>{
+$("search").addEventListener("input",()=>{if(state.tab==="packs")state.tab="fruitiers";render()});
+$("open").onclick=()=>$("dlg").showModal();$("close").onclick=()=>$("dlg").close();
+$("send").onclick=()=>{
  if(!count())return;
- if(!$('nom').value.trim()||!$('tel').value.trim()){if(!$('nom').value.trim())$('nom').focus();else $('tel').focus();return}
- const url='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(buildMessage());
- window.location.href=url;
+ if(!$("name").value.trim()){$("name").focus();return}
+ if(!$("phone").value.trim()){$("phone").focus();return}
+ const lines=Object.entries(state.cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=P.find(x=>x.id===id);return p?'- '+p.fr+' / '+p.ar+' : '+q+' unité(s)':''}).filter(Boolean);
+ const msg=['*DEMANDE DE DISPONIBILITÉ — PÉPINIÈRE*','',...lines,'','Nombre total : '+count(),'Nom : '+$("name").value.trim(),'Téléphone : '+$("phone").value.trim(),'Ville : '+$("city").value.trim(),'Remarque : '+$("noteText").value.trim(),'','Merci de confirmer le stock, le format et le prix.'].join("\n");
+ window.location.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);
 };
-render();
+render();updateCart();
