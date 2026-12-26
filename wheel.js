@@ -29,7 +29,7 @@
     return {key,pack,rows,count,total};
   }
   function renderResult(data){
-    const t=text();data.count=data.rows.reduce((n,x)=>n+x.qty,0);data.total=data.rows.reduce((n,x)=>n+x.qty*Number(x.v.salePrice),0);
+    const t=text();data.count=data.rows.reduce((n,x)=>n+x.qty,0);data.rows.forEach(x=>x.subtotal=x.qty*Number(x.v.salePrice));data.total=data.rows.reduce((n,x)=>n+x.subtotal,0);
     $("wheelResultTitle").textContent=data.pack.names[lang]||data.pack.names.fr;
     $("wheelResultDesc").textContent=data.pack.desc[lang]||data.pack.desc.fr;
     $("wheelRows").innerHTML=data.rows.map(x=>'<div class="wheel-row"><span><b>'+((lang==="ar"&&x.p.ar)?x.p.ar:x.p.fr)+'</b><small>'+x.v.label+'</small></span><span class="wheel-qty"><button type="button" data-wheel-adjust="'+x.id+'" data-delta="-1" aria-label="−">−</button><strong>'+x.qty+'</strong><button type="button" data-wheel-adjust="'+x.id+'" data-delta="1" aria-label="+">+</button></span><em>'+money(x.subtotal)+'</em></div>').join("");
