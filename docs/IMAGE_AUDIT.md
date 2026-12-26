@@ -3,8 +3,8 @@
 
 ## Current image coverage
 - Products in catalogue: **502**
-- Products with an image reference: **288**
-- Products without an image: **214**
+- Products with an image reference: **291**
+- Products without an image: **211**
 - Existing image references: **101 embedded data images** and **187 local WebP paths**.
 - All 187 local image paths referenced by the catalogue were matched against files in `data/images/` on this branch.
 
@@ -12,10 +12,10 @@
 |---|---:|---:|
 | Fruit trees | 76 | 0 |
 | Citrus | 25 | 0 |
-| Ornamental plants and flowers | 159 | 77 |
-| Indoor and outdoor plants | 184 | 79 |
+| Ornamental plants and flowers | 159 | 76 |
+| Indoor and outdoor plants | 184 | 78 |
 | Garden supplies | 58 | 58 |
-| **Total** | **502** | **214** |
+| **Total** | **502** | **211** |
 
 ## Moroccan image sources checked
 The following product images were opened and visually checked in the browser. The direct URLs responded with image content at review time:
@@ -276,3 +276,12 @@ Prioritise the 77 missing ornamental/flower photos and 79 indoor/outdoor photos,
 - The product page lists five height options (1 m to 3 m) and a headline price of 100 DH. This is a useful size-aware comparison point for the PÉPINIÈRE Jacaranda entry, but not proof that the same size is being compared.
 - The Green Nursery page states that stock and format are confirmed with its supplier before orders. Treat it as a sourcing/reference lead, not guaranteed inventory.
 - No competitor image has been copied into PÉPINIÈRE during this pass because commercial reuse permission is not established. The filename containing “CC0” on another source is not, by itself, sufficient proof of a licence.
+
+
+## Google Images additions — 26 December 2026
+The following three product references were added after searching Google Images and opening the direct image URLs to verify that they return the expected plant photograph:
+- Jacaranda (flamboyant bleu): [Google Images result / Green Nursery image](https://www.greennursery.ma/storage/wp-legacy/2023/01/Achat-arbre-Jacaranda-bleu-au-Maroc.jpg)
+- Hortensia: [Google Images result / Plantes Avenue image](https://plantes-avenue.fr/80227-thickbox_default/hortensia-macrophylla-bleu-silence-ca-pousse-.jpg)
+- Faux jasmin (Trachelospermum jasminoides): [Google Images result / OBI image](https://bilder.obi-italia.it/a6455b7a-83ef-43f2-92d8-be60f40e572a/prZZO/image.jpg)
+
+These are illustrative identification photos to help customers recognise the plant type. They do not promise the exact cultivar, colour, pot size, plant age or specimen supplied. Direct hotlinked image availability can change; verify on the live site and replace broken links. Google Images is a discovery method, not a licence grant; commercial reuse rights should be checked where applicable.
