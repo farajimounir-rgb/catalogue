@@ -269,3 +269,10 @@ Product pages:
 
 ## Next photo batch
 Prioritise the 77 missing ornamental/flower photos and 79 indoor/outdoor photos, starting with high-demand products. The 58 missing garden-supply images should use the exact pot/jardinière model and dimensions, not a generic planter photo.
+
+
+## Follow-up verification — 26 December 2026
+- Opened the Jacaranda product page on Green Nursery and followed its two image links. Both returned actual Jacaranda photographs (not broken-image placeholders); the primary image URL is listed above.
+- The product page lists five height options (1 m to 3 m) and a headline price of 100 DH. This is a useful size-aware comparison point for the PÉPINIÈRE Jacaranda entry, but not proof that the same size is being compared.
+- The Green Nursery page states that stock and format are confirmed with its supplier before orders. Treat it as a sourcing/reference lead, not guaranteed inventory.
+- No competitor image has been copied into PÉPINIÈRE during this pass because commercial reuse permission is not established. The filename containing “CC0” on another source is not, by itself, sufficient proof of a licence.
