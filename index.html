@@ -1,96 +1,45 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#183c2b">
-<meta name="description" content="Découvrez notre sélection de plantes, arbres fruitiers, fleurs et végétaux. Commandez facilement sur WhatsApp.">
-<title>Pépinière — Catalogue végétal</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183c2b"><meta name="description" content="Sélection de départ de plantes et arbres fruitiers. Demandez disponibilité et prix sur WhatsApp."><title>PÉPINIÈRE — Sélection végétale</title>
 <style>
-:root{--forest:#183c2b;--forest2:#254b38;--leaf:#718b61;--cream:#f7f6f0;--paper:#fffefa;--ink:#1d2b22;--muted:#758075;--line:#e6e8df;--gold:#c7a86a;--shadow:0 12px 32px #183c2b12}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:100px}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.topline{height:4px;background:linear-gradient(90deg,var(--gold),#8fa77b,var(--forest))}
-header{background:var(--forest);color:#fff;padding:22px max(18px,calc((100vw - 1200px)/2)) 34px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1200px;margin:auto}
-.brand{font-family:Georgia,serif;letter-spacing:.16em;font-size:13px;color:#e8dfc7}.brand b{font-size:20px;letter-spacing:.08em;display:block;color:white;font-weight:500}
-.nav-note{font-size:12px;color:#cbd6ca}
-.hero{max-width:1200px;margin:34px auto 0;display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:end}
-.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d7c18d}
-h1{font:500 clamp(32px,5vw,58px)/1.06 Georgia,serif;max-width:720px;margin:12px 0}
-.hero p{color:#d5ded4;max-width:620px;margin:12px 0 0}
-.hero-aside{border-left:1px solid #ffffff35;padding:8px 0 8px 20px;color:#e7e9dd;font:italic 17px/1.5 Georgia,serif}
-main{max-width:1200px;margin:auto;padding:0 18px}
-.toolbar{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;margin:-20px auto 24px;position:relative;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(150px,1fr) minmax(130px,.7fr);gap:10px}
-.field{position:relative}.field input,.field select{width:100%;height:46px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 13px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--leaf);box-shadow:0 0 0 3px #718b6120}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:20px 0 14px}
-.section-head h2{font:500 27px Georgia,serif;margin:0}.section-head p{font-size:13px;color:var(--muted);margin:4px 0 0}
-#count{font-size:12px;color:var(--muted)}
-#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.photo{width:100%;aspect-ratio:1.18/1;object-fit:cover;background:#edf0e7;display:block}
-.placeholder{aspect-ratio:1.18/1;background:linear-gradient(135deg,#edf0e7,#dce5d6);display:grid;place-items:center;color:#71816d;font:italic 14px Georgia}
-.card-body{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}
-.cat-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#788b69}
-.product-name{font:500 18px/1.2 Georgia,serif;margin:0}
-.ar{font-size:13px;color:var(--forest2);direction:rtl;text-align:right}
-.variant{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px;font-size:12px;color:var(--ink)}
-.dispo{font-size:11px;color:var(--muted)}
-.price{font-size:19px;font-weight:650;color:var(--forest);margin-top:auto;padding-top:5px}
-.price small{font-size:11px;font-weight:400;color:var(--muted)}
-.add{background:var(--forest);color:#fff;border:0;border-radius:10px;padding:11px 12px;font-weight:600;display:flex;justify-content:center;gap:7px;align-items:center}
-.add:active{transform:scale(.98)}.add.added{background:#e8eee4;color:var(--forest)}
-.empty{grid-column:1/-1;text-align:center;padding:45px 10px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:16px}
-#bar{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:12px max(18px,calc((100vw - 1200px)/2)) calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px}
-.cart-summary{display:flex;flex-direction:column;gap:2px}.cart-summary b{font-size:15px;color:var(--forest)}.cart-summary span{font-size:11px;color:var(--muted)}
-.primary{background:var(--forest);color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:650;min-width:155px}
-.primary:disabled{opacity:.45;cursor:not-allowed}
-dialog{width:min(650px,calc(100% - 20px));max-height:92dvh;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:0;box-shadow:0 24px 80px #101c1450}
-dialog::backdrop{background:#0d1b14a6;backdrop-filter:blur(3px)}
-.d-head{padding:20px 20px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.d-head h2{font:500 25px Georgia,serif;margin:0}.close{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px}
-.d-content{padding:14px 20px 20px;overflow:auto;max-height:calc(92dvh - 80px)}
-.cart-line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
-.cart-line img{width:64px;height:64px;object-fit:cover;border-radius:10px}.cart-line h3{font:500 16px Georgia,serif;margin:0 0 4px}.cart-line small{color:var(--muted)}
-.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--forest)}
-.remove{border:0;background:none;color:#9a6155;font-size:11px;padding:4px 0}
-.line-total{font-weight:650;color:var(--forest);white-space:nowrap}
-.totalbox{background:#f0f3eb;border-radius:13px;padding:14px;margin:16px 0}
-.totalrow{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.totalrow strong{color:var(--forest)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
-.formgrid input,.formgrid textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;min-width:0}
-.formgrid textarea{grid-column:1/-1;min-height:75px;resize:vertical}
-.hint{font-size:11px;color:var(--muted);line-height:1.5}.send{width:100%;background:#167c49;color:#fff;border:0;border-radius:12px;padding:15px;font-weight:700;font-size:15px}
-@media(max-width:900px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-aside{display:none}}
-@media(max-width:620px){header{padding:18px 18px 30px}.hero{margin-top:28px}.nav-note{display:none}main{padding:0 12px}.toolbar{grid-template-columns:1fr 1fr;padding:10px;margin-bottom:18px}.field:first-child{grid-column:1/-1}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.product-name{font-size:16px}.price{font-size:17px}.section-head h2{font-size:23px}.section-head{align-items:center}#bar{padding-left:14px;padding-right:14px}.primary{min-width:130px;padding:12px 14px}.cart-line{grid-template-columns:54px 1fr auto;gap:9px}.cart-line img{width:54px;height:54px}.d-content{padding:12px 14px 18px}.d-head{padding:16px 14px}.formgrid{grid-template-columns:1fr}.formgrid textarea{grid-column:auto}}
-</style>
-</head>
-<body>
-<div class="topline"></div>
-<header>
- <div class="nav"><div class="brand"><b>PÉPINIÈRE</b>COLLECTION VÉGÉTALE</div><div class="nav-note">Plantes · Arbres · Jardin</div></div>
- <div class="hero"><div><div class="eyebrow">LA NATURE, SÉLECTIONNÉE AVEC SOIN</div><h1>Donnez vie à vos espaces.</h1><p>Explorez notre collection de plantes, arbres fruitiers, fleurs et végétaux. Composez votre panier en quelques gestes et envoyez votre demande directement sur WhatsApp.</p></div><div class="hero-aside">« Une belle plante transforme un espace. Un beau jardin raconte une histoire. »</div></div>
-</header>
-<main>
- <section class="toolbar" aria-label="Filtres du catalogue">
-  <div class="field"><input id="s" type="search" placeholder="Rechercher une plante, un arbre…" aria-label="Rechercher"></div>
-  <div class="field"><select id="cat" aria-label="Catégorie"><option value="">Toutes les catégories</option></select></div>
-  <div class="field"><select id="sort" aria-label="Trier"><option value="featured">Sélection</option><option value="az">Nom A–Z</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option></select></div>
- </section>
- <div class="section-head"><div><h2>Notre catalogue</h2><p>Choisissez librement, sans minimum de commande.</p></div><span id="count"></span></div>
- <section id="grid" aria-live="polite"></section>
-</main>
-<div id="bar"><div class="cart-summary"><b id="barTotal">0,00 MAD</b><span id="barCount">Votre panier est vide</span></div><button class="primary" id="open" type="button">Voir mon panier</button></div>
-<dialog id="dlg">
- <div class="d-head"><h2>Votre panier</h2><button class="close" id="close" type="button">Continuer</button></div>
- <div class="d-content">
-  <div id="list"></div><div id="sum"></div>
-  <h3 style="font:500 19px Georgia,serif;margin:20px 0 8px">Vos coordonnées</h3>
-  <div class="formgrid"><input id="nom" placeholder="Votre nom *" autocomplete="name"><input id="tel" type="tel" placeholder="Téléphone *" autocomplete="tel"><input id="ville" placeholder="Ville / livraison"><textarea id="note" placeholder="Remarque ou précision (facultatif)"></textarea></div>
-  <p class="hint">Les prix affichés sont indicatifs. La disponibilité, les formats et les frais de livraison seront confirmés par notre équipe avant validation définitive.</p>
-  <button class="send" id="send" type="button">Envoyer la commande sur WhatsApp</button>
- </div>
-</dialog>
-<script src="catalogue.js"></script><script src="logic.js"></script><script src="app.js"></script>
-</body></html>
+:root{--green:#173b2b;--green2:#2e5940;--sage:#e9eee5;--cream:#f8f7f1;--white:#fffefa;--ink:#1d2b22;--muted:#758075;--line:#e4e7de;--gold:#c8a96e;--shadow:0 10px 28px #173b2b10}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:94px}button,input{font:inherit}button{cursor:pointer}
+.top{height:4px;background:linear-gradient(90deg,var(--gold),#8fa77c,var(--green))}
+header{background:var(--green);color:white;padding:18px max(16px,calc((100vw - 1180px)/2)) 20px}
+.head{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:500 22px Georgia,serif;letter-spacing:.12em}.logo small{display:block;color:#d8d1b8;font:10px/1.4 -apple-system,sans-serif;letter-spacing:.2em}
+.headright{font-size:12px;color:#dce4d9;text-align:right}
+.intro{max-width:1180px;margin:22px auto 0}.intro h1{font:500 clamp(26px,4vw,39px)/1.12 Georgia,serif;margin:0 0 7px}.intro p{font-size:13px;color:#d7e0d5;margin:0;max-width:750px}
+main{max-width:1180px;margin:auto;padding:0 16px}
+.controls{margin:18px 0 14px;display:flex;gap:10px;align-items:center}.search{flex:1;min-width:0;height:44px;background:white;border:1px solid var(--line);border-radius:11px;padding:0 13px;outline:none}.search:focus{border-color:var(--green2)}
+.note{font-size:11px;color:var(--muted);margin:0 0 14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;font-size:13px;color:#425247}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.section{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:12px 0 14px}.section h2{font:500 25px Georgia,serif;margin:0}.section p{font-size:12px;color:var(--muted);margin:4px 0 0}.counter{font-size:11px;color:var(--muted);white-space:nowrap}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0;position:relative}
+.photo{width:100%;aspect-ratio:1.2/1;object-fit:cover;background:#edf0e7;display:block}.placeholder{aspect-ratio:1.2/1;display:grid;place-items:center;background:linear-gradient(140deg,#e8eee4,#d8e2d4);color:#657b65;font:italic 13px Georgia}
+.tag{position:absolute;top:10px;left:10px;background:#fffefaed;color:var(--green);font-size:10px;border-radius:30px;padding:5px 9px}
+.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.name{font:500 18px/1.2 Georgia,serif;margin:0}.arabic{font-size:13px;color:var(--green2);text-align:right;direction:rtl}.kind{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7a8a73}
+.price{font-size:13px;color:var(--green2);font-weight:650;margin-top:3px}.avail{font-size:10px;color:var(--muted)}
+.add{border:0;border-radius:9px;background:var(--green);color:white;padding:10px;font-weight:600;margin-top:auto}.add.added{background:var(--sage);color:var(--green)}
+#packs{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pack{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;gap:10px}.pack h3{font:500 21px Georgia,serif;margin:0}.pack p{font-size:12px;color:var(--muted);margin:0}.pack ul{padding-left:18px;margin:0;font-size:13px}.pack li{padding:2px 0}.pack button{border:0;background:var(--green);color:#fff;border-radius:10px;padding:12px;font-weight:650;margin-top:auto}
+.empty{grid-column:1/-1;background:white;border:1px dashed var(--line);border-radius:14px;padding:38px;text-align:center;color:var(--muted)}
+#bar{position:fixed;z-index:4;bottom:0;left:0;right:0;background:#fffef9ee;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:11px max(16px,calc((100vw - 1180px)/2)) calc(11px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.summary b{display:block;color:var(--green);font-size:14px}.summary span{font-size:11px;color:var(--muted)}
+.open{background:var(--green);color:#fff;border:0;border-radius:11px;padding:12px 18px;font-weight:650}
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(640px,calc(100% - 18px));max-height:92dvh;background:var(--white);color:var(--ink)}dialog::backdrop{background:#102018a8;backdrop-filter:blur(3px)}
+.dhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.dhead h2{font:500 23px Georgia,serif;margin:0}.close{background:white;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.dbody{padding:12px 18px 18px;overflow:auto;max-height:calc(92dvh - 65px)}
+.line{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid var(--line);padding:12px 0}.line h3{font:500 16px Georgia,serif;margin:0}.line small{color:var(--muted);font-size:11px}.qty{display:flex;align-items:center;gap:9px;margin-top:7px}.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--green)}.remove{border:0;background:none;color:#98665a;font-size:11px;width:auto!important}
+.estimate{background:var(--sage);border-radius:11px;padding:13px;margin:14px 0}.estimate strong{color:var(--green)}.form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.form input,.form textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:white;min-width:0}.form textarea{grid-column:1/-1;min-height:68px}.hint{font-size:11px;color:var(--muted)}.send{width:100%;border:0;background:#16804b;color:#fff;border-radius:11px;padding:14px;font-weight:700}.send:disabled{opacity:.5}
+@media(max-width:850px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:590px){header{padding:16px}.headright{font-size:10px}.intro{margin-top:20px}main{padding:0 11px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.body{padding:10px}.name{font-size:16px}.price{font-size:12px}.tabs{gap:6px}.tab{padding:9px 12px;font-size:12px}#packs{grid-template-columns:1fr}.section h2{font-size:22px}.form{grid-template-columns:1fr}.form textarea{grid-column:auto}.dbody{padding:10px 13px 15px}.dhead{padding:14px}.open{padding:11px 14px}}
+</style></head>
+<body><div class="top"></div><header><div class="head"><div class="logo">PÉPINIÈRE<small>SÉLECTION VÉGÉTALE</small></div><div class="headright">Vente au détail & projets jardin<br>Commande directe sur WhatsApp</div></div><div class="intro"><h1>Choisissez vos plantes, simplement.</h1><p>Une sélection de départ des arbres fruitiers et plantes les plus recherchés. Ajoutez vos choix ou partez d’un pack personnalisable.</p></div></header>
+<main><div class="controls"><input id="search" class="search" type="search" placeholder="Rechercher : pêcher, citronnier, géranium…"></div><p class="note">La disponibilité, la taille et le prix sont confirmés avant validation. Les photos sont illustratives.</p>
+<nav class="tabs" id="tabs"><button class="tab active" data-tab="fruitiers">Arbres fruitiers</button><button class="tab" data-tab="agrumes">Agrumes</button><button class="tab" data-tab="fleurs">Fleurs & plantes fleuries</button><button class="tab" data-tab="jardin">Jardin & haies</button><button class="tab" data-tab="packs">Packs personnalisables</button></nav>
+<div class="section"><div><h2 id="heading">Arbres fruitiers</h2><p id="subheading">Les grands classiques pour composer votre verger.</p></div><span class="counter" id="counter"></span></div>
+<section id="grid"></section><section id="packs"></section></main>
+<div id="bar"><div class="summary"><b id="total">Prix à confirmer</b><span id="count">Panier vide</span></div><button class="open" id="open">Mon panier</button></div>
+<dialog id="dlg"><div class="dhead"><h2>Votre sélection</h2><button class="close" id="close">Continuer</button></div><div class="dbody"><div id="lines"></div><div id="estimate" class="estimate"></div><h3 style="font:500 18px Georgia,serif">Coordonnées</h3><div class="form"><input id="name" placeholder="Nom *" autocomplete="name"><input id="phone" placeholder="Téléphone *" type="tel" autocomplete="tel"><input id="city" placeholder="Ville"><textarea id="noteText" placeholder="Remarque / variétés souhaitées"></textarea></div><p class="hint">Cette demande ne confirme pas automatiquement le stock. Nous vérifions les disponibilités, les formats et le prix avec vous.</p><button id="send" class="send">Envoyer ma demande sur WhatsApp</button></div></dialog>
+<script src="catalogue.js"></script><script src="logic.js"></script><script src="app.js"></script></body></html>
