@@ -1,27 +1,96 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Composez votre sélection — MyJardin</title>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183c2b">
+<meta name="description" content="Découvrez notre sélection de plantes, arbres fruitiers, fleurs et végétaux. Commandez facilement sur WhatsApp.">
+<title>Pépinière — Catalogue végétal</title>
 <style>
-:root{--g:#16281e;--i:#f8f4ea;--c:#fff;--t:#1d2b22;--o:#8a6d2f}
-*{box-sizing:border-box}body{margin:0;font:15px/1.4 Georgia,serif;background:var(--i);color:var(--t);padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-header{background:var(--g);color:#f4efe2;padding:calc(22px + env(safe-area-inset-top)) 16px 22px;text-align:center}h1{font-size:24px;margin:0 0 6px;font-weight:400}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;max-width:1100px;margin:auto}.f input{grid-column:1/-1}
-input,select,textarea,button{font:inherit;font-size:16px;padding:10px;border:1px solid #cbbd98;border-radius:10px;background:var(--c);color:var(--t);width:100%}
-button{background:var(--g);color:#fff;border:0}button:disabled{opacity:.4}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:0 12px;max-width:1100px;margin:auto}
-.card{background:var(--c);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;border:1px solid #e3dac3}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.placeholder{width:100%;aspect-ratio:1;border-radius:10px;background:#eee8d9;color:#766d5b;display:grid;place-items:center;text-align:center;font:13px Arial}.mini-placeholder{width:56px;height:56px;border-radius:8px;background:#eee8d9;display:grid;place-items:center}.category-label{color:#8a6d2f}.ar{direction:rtl;color:#2f5a40}.p{font-size:18px;font-weight:700;margin-top:auto}
-.q{display:flex;align-items:center;gap:6px}.q button{width:42px;flex:none}.q b{flex:1;text-align:center}
-#bar{position:fixed;bottom:0;left:0;right:0;background:var(--g);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
-#bar button{width:auto;background:#d8c48f;color:var(--g);flex:none}#msg{flex:1;font-size:13px}progress{width:100%;accent-color:#d8c48f}
-dialog{width:min(680px,100%);max-height:92dvh;border:0;border-radius:16px;background:var(--i);color:var(--t);padding:14px}
-.row{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #d9cfb4}.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
-dialog>input,dialog>textarea{margin:4px 0}.tot{display:flex;justify-content:space-between}small{color:var(--o)}
-</style></head><body>
-<header><h1>COMPOSEZ VOTRE SÉLECTION DE 30 PRODUITS</h1>Choisissez librement vos 30 produits parmi nos arbres, fleurs, plantes, arbustes, palmiers et accessoires de jardin.</header>
-<div class="f"><input id="s" type="search" placeholder="Rechercher / ابحث"><select id="cat"><option value="">Toutes les catégories</option></select><select id="max"><option value="">Tous les prix</option><option value="60">≤ 60 MAD</option><option value="120">≤ 120 MAD</option><option value="250">≤ 250 MAD</option></select></div>
-<div id="grid"></div>
-<div id="bar"><div id="msg"></div><button id="open">Ma sélection</button></div>
-<dialog id="dlg"><button id="close">← Continuer mes choix</button><h2>Ma sélection de 30 produits</h2><div id="list"></div><div id="sum"></div>
-<input id="nom" placeholder="Nom" autocomplete="name"><input id="tel" type="tel" placeholder="Téléphone" autocomplete="tel"><input id="ville" placeholder="Ville / lieu de livraison"><textarea id="note" placeholder="Remarques"></textarea>
-<p><small>Votre sélection sera vérifiée par notre équipe. La commande sera confirmée après validation de la disponibilité et du devis final.</small></p>
-<button id="send">Commander via WhatsApp</button><p><button id="reset">Nouvelle sélection</button></p></dialog>
-<script src="catalogue.js"></script><script src="logic.js"></script><script src="app.js"></script></body></html>
+:root{--forest:#183c2b;--forest2:#254b38;--leaf:#718b61;--cream:#f7f6f0;--paper:#fffefa;--ink:#1d2b22;--muted:#758075;--line:#e6e8df;--gold:#c7a86a;--shadow:0 12px 32px #183c2b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:100px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topline{height:4px;background:linear-gradient(90deg,var(--gold),#8fa77b,var(--forest))}
+header{background:var(--forest);color:#fff;padding:22px max(18px,calc((100vw - 1200px)/2)) 34px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1200px;margin:auto}
+.brand{font-family:Georgia,serif;letter-spacing:.16em;font-size:13px;color:#e8dfc7}.brand b{font-size:20px;letter-spacing:.08em;display:block;color:white;font-weight:500}
+.nav-note{font-size:12px;color:#cbd6ca}
+.hero{max-width:1200px;margin:34px auto 0;display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:end}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d7c18d}
+h1{font:500 clamp(32px,5vw,58px)/1.06 Georgia,serif;max-width:720px;margin:12px 0}
+.hero p{color:#d5ded4;max-width:620px;margin:12px 0 0}
+.hero-aside{border-left:1px solid #ffffff35;padding:8px 0 8px 20px;color:#e7e9dd;font:italic 17px/1.5 Georgia,serif}
+main{max-width:1200px;margin:auto;padding:0 18px}
+.toolbar{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;margin:-20px auto 24px;position:relative;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(150px,1fr) minmax(130px,.7fr);gap:10px}
+.field{position:relative}.field input,.field select{width:100%;height:46px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 13px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--leaf);box-shadow:0 0 0 3px #718b6120}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:20px 0 14px}
+.section-head h2{font:500 27px Georgia,serif;margin:0}.section-head p{font-size:13px;color:var(--muted);margin:4px 0 0}
+#count{font-size:12px;color:var(--muted)}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.photo{width:100%;aspect-ratio:1.18/1;object-fit:cover;background:#edf0e7;display:block}
+.placeholder{aspect-ratio:1.18/1;background:linear-gradient(135deg,#edf0e7,#dce5d6);display:grid;place-items:center;color:#71816d;font:italic 14px Georgia}
+.card-body{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.cat-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#788b69}
+.product-name{font:500 18px/1.2 Georgia,serif;margin:0}
+.ar{font-size:13px;color:var(--forest2);direction:rtl;text-align:right}
+.variant{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px;font-size:12px;color:var(--ink)}
+.dispo{font-size:11px;color:var(--muted)}
+.price{font-size:19px;font-weight:650;color:var(--forest);margin-top:auto;padding-top:5px}
+.price small{font-size:11px;font-weight:400;color:var(--muted)}
+.add{background:var(--forest);color:#fff;border:0;border-radius:10px;padding:11px 12px;font-weight:600;display:flex;justify-content:center;gap:7px;align-items:center}
+.add:active{transform:scale(.98)}.add.added{background:#e8eee4;color:var(--forest)}
+.empty{grid-column:1/-1;text-align:center;padding:45px 10px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:16px}
+#bar{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:12px max(18px,calc((100vw - 1200px)/2)) calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cart-summary{display:flex;flex-direction:column;gap:2px}.cart-summary b{font-size:15px;color:var(--forest)}.cart-summary span{font-size:11px;color:var(--muted)}
+.primary{background:var(--forest);color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:650;min-width:155px}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+dialog{width:min(650px,calc(100% - 20px));max-height:92dvh;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:0;box-shadow:0 24px 80px #101c1450}
+dialog::backdrop{background:#0d1b14a6;backdrop-filter:blur(3px)}
+.d-head{padding:20px 20px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.d-head h2{font:500 25px Georgia,serif;margin:0}.close{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px}
+.d-content{padding:14px 20px 20px;overflow:auto;max-height:calc(92dvh - 80px)}
+.cart-line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-line img{width:64px;height:64px;object-fit:cover;border-radius:10px}.cart-line h3{font:500 16px Georgia,serif;margin:0 0 4px}.cart-line small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--forest)}
+.remove{border:0;background:none;color:#9a6155;font-size:11px;padding:4px 0}
+.line-total{font-weight:650;color:var(--forest);white-space:nowrap}
+.totalbox{background:#f0f3eb;border-radius:13px;padding:14px;margin:16px 0}
+.totalrow{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.totalrow strong{color:var(--forest)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.formgrid input,.formgrid textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;min-width:0}
+.formgrid textarea{grid-column:1/-1;min-height:75px;resize:vertical}
+.hint{font-size:11px;color:var(--muted);line-height:1.5}.send{width:100%;background:#167c49;color:#fff;border:0;border-radius:12px;padding:15px;font-weight:700;font-size:15px}
+@media(max-width:900px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-aside{display:none}}
+@media(max-width:620px){header{padding:18px 18px 30px}.hero{margin-top:28px}.nav-note{display:none}main{padding:0 12px}.toolbar{grid-template-columns:1fr 1fr;padding:10px;margin-bottom:18px}.field:first-child{grid-column:1/-1}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.product-name{font-size:16px}.price{font-size:17px}.section-head h2{font-size:23px}.section-head{align-items:center}#bar{padding-left:14px;padding-right:14px}.primary{min-width:130px;padding:12px 14px}.cart-line{grid-template-columns:54px 1fr auto;gap:9px}.cart-line img{width:54px;height:54px}.d-content{padding:12px 14px 18px}.d-head{padding:16px 14px}.formgrid{grid-template-columns:1fr}.formgrid textarea{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <div class="nav"><div class="brand"><b>PÉPINIÈRE</b>COLLECTION VÉGÉTALE</div><div class="nav-note">Plantes · Arbres · Jardin</div></div>
+ <div class="hero"><div><div class="eyebrow">LA NATURE, SÉLECTIONNÉE AVEC SOIN</div><h1>Donnez vie à vos espaces.</h1><p>Explorez notre collection de plantes, arbres fruitiers, fleurs et végétaux. Composez votre panier en quelques gestes et envoyez votre demande directement sur WhatsApp.</p></div><div class="hero-aside">« Une belle plante transforme un espace. Un beau jardin raconte une histoire. »</div></div>
+</header>
+<main>
+ <section class="toolbar" aria-label="Filtres du catalogue">
+  <div class="field"><input id="s" type="search" placeholder="Rechercher une plante, un arbre…" aria-label="Rechercher"></div>
+  <div class="field"><select id="cat" aria-label="Catégorie"><option value="">Toutes les catégories</option></select></div>
+  <div class="field"><select id="sort" aria-label="Trier"><option value="featured">Sélection</option><option value="az">Nom A–Z</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option></select></div>
+ </section>
+ <div class="section-head"><div><h2>Notre catalogue</h2><p>Choisissez librement, sans minimum de commande.</p></div><span id="count"></span></div>
+ <section id="grid" aria-live="polite"></section>
+</main>
+<div id="bar"><div class="cart-summary"><b id="barTotal">0,00 MAD</b><span id="barCount">Votre panier est vide</span></div><button class="primary" id="open" type="button">Voir mon panier</button></div>
+<dialog id="dlg">
+ <div class="d-head"><h2>Votre panier</h2><button class="close" id="close" type="button">Continuer</button></div>
+ <div class="d-content">
+  <div id="list"></div><div id="sum"></div>
+  <h3 style="font:500 19px Georgia,serif;margin:20px 0 8px">Vos coordonnées</h3>
+  <div class="formgrid"><input id="nom" placeholder="Votre nom *" autocomplete="name"><input id="tel" type="tel" placeholder="Téléphone *" autocomplete="tel"><input id="ville" placeholder="Ville / livraison"><textarea id="note" placeholder="Remarque ou précision (facultatif)"></textarea></div>
+  <p class="hint">Les prix affichés sont indicatifs. La disponibilité, les formats et les frais de livraison seront confirmés par notre équipe avant validation définitive.</p>
+  <button class="send" id="send" type="button">Envoyer la commande sur WhatsApp</button>
+ </div>
+</dialog>
+<script src="catalogue.js"></script><script src="logic.js"></script><script src="app.js"></script>
+</body></html>
